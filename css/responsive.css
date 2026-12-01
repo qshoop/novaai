@@ -1,0 +1,106 @@
+/* ===== NOVA AI — responsive (RTL-safe, logical properties) ===== */
+
+/* Large desktop 1600+ */
+@media (min-width:1600px){
+  .container{width:min(1440px,100% - 96px)}
+  .hero-in{min-height:620px}
+  .robot-wrap{width:min(500px,60%)}
+}
+
+/* Laptop ≤1280 */
+@media (max-width:1280px){
+  .header-in{gap:18px}.nav{gap:20px}
+  .tools{grid-template-columns:repeat(3,1fr)}
+  .dash-in{grid-template-columns:minmax(0,.85fr) minmax(0,1.25fr)}
+  .cube{display:none}
+  .dash{grid-template-columns:176px 1fr}
+}
+
+/* Small laptop / large tablet ≤1100 */
+@media (max-width:1100px){
+  .features{grid-template-columns:repeat(3,1fr)}
+  .dash-in{grid-template-columns:1fr;gap:34px}
+  .dash{transform:none}
+  .dash-copy{text-align:start}
+  .pricing-in{grid-template-columns:1fr;gap:34px}
+  .pricing-copy{order:-1}
+  .plan-pro{transform:none}.plan-pro:hover{transform:translateY(-8px)}
+  .testis{grid-template-columns:1fr}
+  .header-actions .btn-ghost{display:none}
+}
+
+/* Tablet ≤900 — hamburger nav */
+@media (max-width:900px){
+  :root{--hdr:64px}
+  .burger{display:block}
+  .header-actions{display:none}
+  .nav{position:fixed;inset:var(--hdr) 0 auto 0;flex-direction:column;gap:0;margin:0;padding:12px 20px 22px;background:rgba(7,8,24,.97);backdrop-filter:blur(18px);border-bottom:1px solid var(--line);max-height:calc(100dvh - var(--hdr));overflow:auto;transform:translateY(-12px);opacity:0;visibility:hidden;transition:transform .3s,opacity .3s,visibility .3s}
+  .nav.open{transform:none;opacity:1;visibility:visible}
+  .nav a{padding:14px 4px;font-size:16px;border-bottom:1px solid rgba(36,38,74,.6)}
+  .nav a::after{display:none}
+  .nav a.active{color:var(--c)}
+  .nav-actions-m{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+
+  .hero-in{grid-template-columns:1fr;min-height:0;gap:0}
+  .hero-copy{align-items:center;text-align:center;padding-top:10px}
+  .hero-cta{justify-content:center}
+  .hero-desc{margin-inline:auto}
+  .hero-visual{order:-1;min-height:430px;margin-bottom:-10px}
+  .robot-wrap{inset-inline-start:50%;translate:50% 0;width:min(340px,62%)}
+  [dir=rtl] .robot-wrap{translate:50% 0}
+  .fc-1{inset-inline-start:2%}.fc-2{inset-inline-start:0}.fc-3{inset-inline-end:2%}.fc-4{inset-inline-end:0}
+  .tools{grid-template-columns:repeat(2,1fr)}
+  .section{padding:44px 0}
+}
+
+/* Mobile ≤640 */
+@media (max-width:640px){
+  .container{width:calc(100% - 32px)}
+  .brand{font-size:19px}.brand-mark{width:32px;height:32px}
+  .hero-visual{min-height:360px}
+  .robot-wrap{width:min(250px,60%)}
+  .fcard{padding:8px 10px;gap:8px;font-size:11px;border-radius:12px}
+  .fcard small{font-size:10px}.fcard .ic-xl{width:22px;height:22px}
+  .fc-1{top:2%}.fc-2{top:52%}.fc-3{top:14%}.fc-4{top:62%}
+  .hero-title{margin-top:6px}
+  .hero-cta{width:100%;flex-direction:column}
+  .hero-cta .btn{width:100%}
+  .features{grid-template-columns:repeat(2,1fr);gap:12px;margin-top:20px}
+  .feat:last-child{grid-column:1/-1}
+  .sec-head{flex-direction:column;align-items:flex-start}
+  .sec-head.center{align-items:center}
+  .tools{grid-template-columns:1fr}
+  .plans{grid-template-columns:1fr;gap:26px}
+  .plan-pro{order:-1}
+  .dash{grid-template-columns:1fr;min-height:0}
+  .dash-side{flex-direction:row;align-items:center;border-inline-end:0;border-bottom:1px solid var(--line);padding:10px;overflow-x:auto}
+  .dash-brand,.dash-upgrade{display:none}
+  .dash-tabs{display:flex;gap:6px}
+  .dtab{white-space:nowrap;padding:8px 12px;flex:none}
+  .dash-main{padding:14px}
+  .stats{grid-template-columns:1fr}
+  .img-grid,.tool-mini{grid-template-columns:1fr 1fr}
+  .demo-stage{grid-template-columns:1fr}
+  .testi{padding:16px}
+  .footer-in{flex-direction:column;align-items:flex-start}
+  .f-nav{gap:14px 20px}
+  .fab{width:54px;height:54px;inset-inline-start:14px;bottom:14px}
+  .chat-panel{inset-inline-start:12px;bottom:78px}
+  .modal-box{padding:26px 18px}
+  .toasts{top:74px}
+}
+
+/* Small phones ≤375 */
+@media (max-width:380px){
+  .btn-lg{font-size:15.5px;padding:0 20px}
+  .features{grid-template-columns:1fr}
+  .robot-wrap{width:64%}
+  .fc-1,.fc-3{display:none}
+  .nav-actions-m{grid-template-columns:1fr}
+}
+
+/* Touch devices: bigger tap targets, no hover lift */
+@media (hover:none){
+  .btn,.dtab,.quick button{min-height:44px}
+  .feat:hover,.tool:hover,.plan:hover,.testi:hover{transform:none}
+}
